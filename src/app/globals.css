@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #1c1b1a;
+  --color-muted: #78756f;
+  --color-faint: #a8a49d;
+  --color-line: #ebe9e5;
+  --color-side: #f8f7f5;
+  --color-hover: #efede9;
+  --color-accent: #d97706;
+  --color-accent-soft: #fdf3e1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: #fde7c2;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* BlockNote: integrarlo al look del espacio */
+.bn-container {
+  --bn-font-family: var(--font-sans);
+}
+.bn-container .bn-editor {
+  background: transparent;
+}
+.bn-container input[type="checkbox"] {
+  accent-color: var(--color-accent);
+}
+.bn-container[data-color-scheme="light"] {
+  --bn-colors-editor-background: transparent;
+  --bn-colors-editor-text: var(--color-ink);
+  --bn-colors-side-menu: #c2beb6;
+}
+
+/* Scrollbar discreta */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #dcd9d3 transparent;
+}
+
+[cmdk-item][data-selected="true"] {
+  background: var(--color-hover);
 }
